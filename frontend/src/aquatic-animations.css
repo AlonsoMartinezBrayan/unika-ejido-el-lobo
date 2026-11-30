@@ -1,0 +1,571 @@
+/* =========================================================
+   UNIKA - Animaciones acuáticas visibles y fluidas (v2)
+   ========================================================= */
+
+/* 1. Degradado vivo en TODAS las secciones azul fuerte */
+.sidebar,
+.entry-info,
+.login-info,
+.hero-bg,
+.portal-info-panel,
+.portal-topbar,
+.selector-banner,
+.welcome-banner,
+.receipt-banner {
+  position: relative;
+  overflow: hidden;
+  background-size: 240% 240% !important;
+  animation: unikaOceanFlow 9s ease-in-out infinite;
+}
+
+/* Mantener textos y botones siempre arriba de los efectos */
+.sidebar > :not(.sidebar-waves),
+.hero-bg > :not(.hero-waves),
+.entry-info > :not(.info-waves),
+.login-info > :not(.info-waves),
+.portal-info-panel > :not(.panel-waves),
+.portal-topbar > *,
+.selector-banner > *,
+.welcome-banner > *,
+.receipt-banner > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Aurora acuática (reflejos de luz turquesa moviéndose en lo azul fuerte) */
+.sidebar::before,
+.hero-bg::before,
+.entry-info::before,
+.login-info::before,
+.portal-info-panel::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(34, 211, 238, 0.38) 0%, transparent 42%),
+    radial-gradient(circle at 78% 68%, rgba(56, 189, 248, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(103, 232, 249, 0.22) 0%, transparent 40%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 1;
+  animation: unikaAuroraDrift 8s ease-in-out infinite alternate;
+}
+
+/* 3. Burbujas suaves subiendo continuamente en los paneles azul oscuro */
+.sidebar::after,
+.hero-bg::after,
+.entry-info::after,
+.login-info::after,
+.portal-info-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(165, 243, 252, 0.38) 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 15%, rgba(255, 255, 255, 0.28) 0 2px, transparent 3px),
+    radial-gradient(circle at 42% 48%, rgba(103, 232, 249, 0.32) 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 85% 58%, rgba(186, 230, 253, 0.34) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 26% 78%, rgba(255, 255, 255, 0.25) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 60% 88%, rgba(165, 243, 252, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 10% 55%, rgba(103, 232, 249, 0.26) 0 2px, transparent 3px);
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+  animation: unikaBubblesRise 11s linear infinite;
+}
+
+/* 4. Olas SVG más visibles y con movimiento amplio */
+.info-waves,
+.hero-waves,
+.panel-waves,
+.sidebar-waves {
+  width: 130% !important;
+  left: -15% !important;
+  z-index: 1;
+}
+
+.sidebar-waves path:nth-child(1) {
+  stroke: rgba(103, 232, 249, 0.32) !important;
+}
+.sidebar-waves path:nth-child(2) {
+  stroke: rgba(56, 189, 248, 0.24) !important;
+}
+.sidebar-waves path:nth-child(3) {
+  stroke: rgba(165, 243, 252, 0.18) !important;
+}
+
+.info-waves path,
+.hero-waves path,
+.panel-waves path,
+.sidebar-waves path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.info-waves path:nth-child(1),
+.hero-waves path:nth-child(1),
+.panel-waves path:nth-child(1),
+.sidebar-waves path:nth-child(1) {
+  animation: unikaWaveLeft 5.5s ease-in-out infinite alternate;
+}
+
+.info-waves path:nth-child(2),
+.hero-waves path:nth-child(2),
+.panel-waves path:nth-child(2),
+.sidebar-waves path:nth-child(2) {
+  animation: unikaWaveRight 4.5s ease-in-out infinite alternate;
+}
+
+.sidebar-waves path:nth-child(3) {
+  animation: unikaWaveLeft 6.5s ease-in-out infinite alternate;
+}
+
+/* 5. Destello de cristal en banners y botones principales */
+.selector-banner::after,
+.welcome-banner::after,
+.nav-item.active::after,
+.btn-cobrar::after,
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: unikaSheen 5.5s ease-in-out infinite;
+}
+
+.nav-item.active,
+.btn-cobrar,
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 6. Micro-interacciones en tarjetas KPI y entrada suave */
+.kpi-card,
+.mini-kpi {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover,
+.mini-kpi:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px rgba(6, 182, 212, 0.22);
+}
+
+.table-card,
+.portal-main-panel {
+  animation: unikaFadeUp 0.4s ease-out;
+}
+
+/* 7. Gota flotante con resplandor y puntos de viñeta */
+.logo-drop-wrap {
+  animation: unikaDropFloat 3.2s ease-in-out infinite;
+}
+
+.kpi-icon-circle .drop-svg {
+  animation: unikaDropFloat 3.8s ease-in-out infinite;
+}
+
+.highlight-dot {
+  animation: unikaDotPulse 2.4s ease-in-out infinite;
+}
+
+/* 8. Fondo celeste exterior con brisa suave */
+.water-backdrop,
+.portal-backdrop {
+  background-size: 180% 180% !important;
+  animation: unikaOceanFlow 16s ease-in-out infinite;
+}
+
+/* ================= KEYFRAMES ================= */
+
+@keyframes unikaOceanFlow {
+  0% {
+    background-position: 0% 35%;
+  }
+  50% {
+    background-position: 100% 65%;
+  }
+  100% {
+    background-position: 0% 35%;
+  }
+}
+
+@keyframes unikaAuroraDrift {
+  0% {
+    transform: translate(-8%, -6%) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(8%, 5%) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-5%, 7%) scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+@keyframes unikaBubblesRise {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 0px -240px;
+  }
+}
+
+@keyframes unikaSheen {
+  0%,
+  55% {
+    left: -130%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+@keyframes unikaWaveLeft {
+  0% {
+    transform: translateX(-8%) translateY(3px);
+  }
+  100% {
+    transform: translateX(8%) translateY(-8px);
+  }
+}
+
+@keyframes unikaWaveRight {
+  0% {
+    transform: translateX(8%) translateY(-3px);
+  }
+  100% {
+    transform: translateX(-8%) translateY(7px);
+  }
+}
+
+@keyframes unikaDropFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes unikaDotPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes unikaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeta configuración de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   UNIKA - Diseño Responsivo (Tablets y Celulares)
+   ========================================================= */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Tablets y pantallas medianas: el sidebar pasa a barra superior */
+@media (max-width: 960px) {
+  .water-backdrop {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 14px !important;
+  }
+
+  .sidebar {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .sidebar-waves {
+    display: none !important;
+  }
+
+  .brand-row {
+    padding: 0 0 12px !important;
+  }
+
+  .sidebar-nav {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-item {
+    width: auto !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    padding: 9px 14px !important;
+    font-size: 0.86rem !important;
+  }
+
+  .sidebar-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding-top: 12px !important;
+    margin-top: 8px !important;
+  }
+
+  .admin-profile {
+    margin-bottom: 0 !important;
+  }
+
+  .btn-logout {
+    width: auto !important;
+    padding: 7px 12px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Celulares (pantallas menores a 640px) */
+@media (max-width: 640px) {
+  /* Hero y tarjetas KPI del Admin */
+  .hero-bg {
+    padding: 20px 18px 92px !important;
+    border-radius: 18px !important;
+  }
+
+  .hero-title {
+    font-size: 1.45rem !important;
+  }
+
+  .kpi-grid,
+  .kpi-grid-two {
+    grid-template-columns: 1fr !important;
+    padding: 0 10px !important;
+    margin-top: -72px !important;
+    gap: 12px !important;
+    max-width: 100% !important;
+  }
+
+  .kpi-card {
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .kpi-icon-circle {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .kpi-value {
+    font-size: 1.55rem !important;
+  }
+
+  /* Tarjetas, filtros y tablas con deslizamiento horizontal fluido */
+  .table-card {
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .controls-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .pill-tabs {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pill-tab {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.82rem !important;
+    padding: 8px 13px !important;
+  }
+
+  .search-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll table {
+    min-width: 640px;
+  }
+
+  /* Filtro de Recibos (Mes/Año) y Medidores IoT */
+  .period-filter-bar,
+  .iot-config-card {
+    padding: 14px !important;
+  }
+
+  .period-selects,
+  .iot-config-fields {
+    width: 100% !important;
+  }
+
+  .period-field,
+  .iot-field {
+    flex: 1 1 140px !important;
+  }
+
+  .period-field select,
+  .iot-field input,
+  .btn-stream,
+  .btn-save-cfg {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .meter-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .meter-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .btn-reset-meter {
+    margin-left: 0 !important;
+  }
+
+  /* Portal del Habitante en celular */
+  .portal-backdrop {
+    padding: 10px 12px 20px !important;
+    gap: 14px !important;
+  }
+
+  .portal-topbar {
+    padding: 12px 14px !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  .top-nav {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .top-link {
+    flex: 1 !important;
+    padding: 8px 10px !important;
+    font-size: 0.84rem !important;
+    text-align: center !important;
+  }
+
+  .user-cluster {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .portal-info-panel,
+  .portal-main-panel {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .info-top h1 {
+    font-size: 1.45rem !important;
+  }
+
+  .welcome-big {
+    font-size: 1.85rem !important;
+  }
+
+  .welcome-user {
+    font-size: 1.08rem !important;
+  }
+
+  .portal-period-field {
+    flex: 1 1 130px !important;
+  }
+
+  .portal-period-field select {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .cta-row {
+    width: 100% !important;
+  }
+
+  .cta-row button {
+    width: 100% !important;
+  }
+
+  /* Modales de cobro y vista previa de recibo */
+  .modal-card,
+  .receipt-modal {
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+    border-radius: 16px !important;
+  }
+
+  .receipt-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .receipt-folio-card {
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  .receipt-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse !important;
+  }
+
+  .modal-actions button {
+    width: 100% !important;
+  }
+}
